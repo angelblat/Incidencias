@@ -4,12 +4,12 @@
   --border: #2a2f3a;
   --text: #f1f5f9;
   --text-muted: #94a3b8;
-  --accent: #3b82f6;
-  --accent-hover: #2563eb;
-  --error: #ef4444;
-  --error-bg: rgba(239, 68, 68, 0.1);
-  --success: #10b981;
-  --success-bg: rgba(16, 185, 129, 0.1);
+  --accent: #1d4ed8;
+  --accent-hover: #1e40af;
+  --error: #f87171;
+  --error-bg: rgba(248, 113, 113, 0.1);
+  --success: #34d399;
+  --success-bg: rgba(52, 211, 153, 0.1);
 }
 
 * {
@@ -81,7 +81,7 @@ select:focus,
 textarea:focus {
   outline: none;
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25);
+  box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.35);
 }
 
 /* Grupos de radio */
@@ -185,7 +185,7 @@ button {
 
 .btn-primario {
   background-color: var(--accent);
-  color: #fff;
+  color: #ffffff;
   flex: 1;
 }
 
