@@ -148,24 +148,31 @@
     const primero = controles[0];
     const idError = `${nombre}-error`;
     let error = document.getElementById(idError);
+    const esRadio = primero.type === 'radio';
+    const grupo = esRadio ? primero.closest('fieldset') : null;
 
     if (!error && texto) {
       error = document.createElement('p');
       error.id = idError;
       error.className = 'error';
-      const grupo = primero.type === 'radio' ? primero.closest('fieldset') : null;
-      if (grupo) grupo.append(error);
-      else primero.after(error);
-      controles.forEach((c) => anadirDescribedBy(c, idError));
+      if (grupo) {
+        grupo.append(error);
+        anadirDescribedBy(grupo, idError);
+      } else {
+        primero.after(error);
+        controles.forEach((c) => anadirDescribedBy(c, idError));
+      }
     }
     if (error) {
       error.textContent = texto;
       error.hidden = texto === '';
     }
-    controles.forEach((c) => {
-      if (texto) c.setAttribute('aria-invalid', 'true');
-      else c.removeAttribute('aria-invalid');
-    });
+    if (!esRadio) {
+      controles.forEach((c) => {
+        if (texto) c.setAttribute('aria-invalid', 'true');
+        else c.removeAttribute('aria-invalid');
+      });
+    }
     return texto === '';
   };
 
